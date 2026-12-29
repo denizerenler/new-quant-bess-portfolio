@@ -1,0 +1,5 @@
+timestamp_utc,price_eur_mwh,forecast_price_eur_mwh,soc_mwh,dq_reason
+2026-11-02T21:00:00Z,,67.33,,missing_value
+2026-11-05T16:00:00Z,9999.0,79.04,,price_outlier
+2026-11-09T07:00:00Z,117.94,111.9,,duplicate_timestamp
+2026-11-13T22:00:00Z,60.57,-500.0,,forecast_outlier

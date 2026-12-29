@@ -1,0 +1,41 @@
+{
+  "dq_report": {
+    "total_rows": 720,
+    "quarantined_rows": 4,
+    "clean_rows": 716,
+    "reasons": {
+      "missing_value": 1,
+      "price_outlier": 1,
+      "duplicate_timestamp": 1,
+      "forecast_outlier": 1
+    }
+  },
+  "no_trade_pnl_eur": 0.0,
+  "oracle_method": "lp_highs",
+  "forecast_metrics": {
+    "net_pnl_eur": 23369.1,
+    "cashflow_eur": 35902.12,
+    "degradation_cost_eur": 12533.02,
+    "equivalent_cycles": 52.22,
+    "avg_charge_price_eur_mwh": 40.41,
+    "avg_discharge_price_eur_mwh": 116.89,
+    "realized_spread_eur_mwh": 76.48,
+    "max_drawdown_eur": -1270.91,
+    "terminal_soc_delta_mwh": 1.4
+  },
+  "oracle_metrics": {
+    "net_pnl_eur": 48786.55,
+    "cashflow_eur": 67307.52,
+    "degradation_cost_eur": 18520.97,
+    "equivalent_cycles": 77.17,
+    "avg_charge_price_eur_mwh": 35.83,
+    "avg_discharge_price_eur_mwh": 129.68,
+    "realized_spread_eur_mwh": 93.85,
+    "max_drawdown_eur": -1335.97,
+    "terminal_soc_delta_mwh": -8.0
+  },
+  "forecast_strategy_net_pnl_eur": 23369.1,
+  "oracle_benchmark_net_pnl_eur": 48786.55,
+  "forecast_capture_ratio_vs_oracle": 0.479,
+  "chart_path": "outputs/dispatch_overview.png"
+}
