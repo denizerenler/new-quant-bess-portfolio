@@ -20,6 +20,7 @@ Kompaktes Referenz-Repository für quantitative Strommarktanalysen, algorithmisc
 | **Capture Ratio vs. Benchmark** | 0,479 | – |
 
 Alle Kennzahlen werden nach jedem Lauf in `outputs/backtest_summary.json` gespeichert.
+![Backtest Dispatch-Übersicht](outputs/dispatch_overview.png)
 
 ## Sensitivitätsanalyse (Parameter-Heatmap)
 Um die Robustheit der Rolling-Horizon-Heuristik gegen Overfitting zu prüfen, testet `src/sensitivity_heatmap.py` ein Raster aus Lade- und Entlade-Quantilen (10–35 % vs. 65–90 %) und ergänzt klassische Trading-Risikokennzahlen (Sharpe Ratio, Hit Rate, VaR 95 %).
