@@ -14,13 +14,13 @@ Kompaktes Referenz-Repository für die Bewerbung als **Quantitative:r Analyst:in
 
 ![BESS Dispatch Overview](outputs/dispatch_overview.png)
 
-| Kennzahl | Wert |
-|---|---|
-| Netto-PnL (EUR) |  23369.1 |
-| Äquivalente Zyklen | 52,22 |
-| Realisierter Spread (EUR/MWh) | 76,48 |
-| Max. Drawdown (EUR) | -1.270,91 |
-| Capture Ratio vs. Oracle | 0,479 |
+| Kennzahl | Heuristik | LP-Benchmark |
+|---|---|---|
+| Netto-PnL (EUR) | _23.369,10_	 | _48.786,55_ |
+| Äquivalente Zyklen | _52,22_ | _77,17_ |
+| Realisierter Spread (EUR/MWh) | _76,48_ | _93,85_ |
+| Max. Drawdown (EUR) | _-1.270,91_ | _-1.335,97_ |
+| Capture Ratio vs. Benchmark | _0,479_ | – |
 
 Alle Kennzahlen werden nach jedem Lauf in `outputs/backtest_summary.json` gespeichert.
 
