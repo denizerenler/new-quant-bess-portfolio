@@ -24,6 +24,11 @@ Alle Kennzahlen werden nach jedem Lauf in `outputs/backtest_summary.json` gespei
 
 ![BESS Dispatch und Backtest Übersicht](outputs/dispatch_overview.png)
 
+## Sensitivitätsanalyse (Parameter-Heatmap)
+Um die Robustheit der Rolling-Horizon-Heuristik gegen Overfitting zu prüfen, testet `src/sensitivity_heatmap.py` ein Raster aus Lade- und Entlade-Quantilen und ergänzt klassische Trading-Risikokennzahlen (Sharpe Ratio, Hit Rate, VaR 95 %).
+
+![Sensitivitäts-Heatmap](outputs/sensitivity_heatmap.png)
+
 ## Struktur
 
 - `src/data_quality.py`: Checks auf fehlende Werte, Duplikate, Ausreißer und Quarantäne-Export (`outputs/quarantined_rows.csv`).
