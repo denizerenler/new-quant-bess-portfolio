@@ -43,8 +43,3 @@ python src/backtest.py
 pytest -q
 ```
 
-## Nächste Schritte
-
-- Backtest mit öffentlichen Day-ahead-Preisen (z. B. SMARD) statt synthetischer Daten
-- Prognosemodell als Ersatz für die Quantilheuristik
-- Erweiterung um Intraday- und Regelenergiemärkte
