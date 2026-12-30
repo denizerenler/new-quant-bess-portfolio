@@ -1,28 +1,28 @@
 # NEW Quant BESS Portfolio (`energy-market-analytics`)
 
-Kompaktes Referenz-Repository für die Bewerbung als **Quantitative:r Analyst:in – Strategie & Optimierung** (Fokus: Batteriespeicher, Strommärkte, Datenqualität & Backtesting).
+Kompaktes Referenz-Repository für die Bewerbung als Quantitative:r Analyst:in – Strategie & Optimierung (Fokus: Batteriespeicher, Strommärkte, Datenqualität & Backtesting).
 
-> **Hinweis:** Alle Zeitreihen in `data/sample_market_prices.csv` sind synthetisch generiert (keine internen oder vertraulichen Daten aus früheren Projekten).
+> Hinweis: Alle Zeitreihen in `data/sample_market_prices.csv` sind synthetisch generiert (keine internen oder vertraulichen Daten aus früheren Projekten).
 
 ## Überblick & Methodik
 
-- **Asset-Konfiguration:** 20 MWh Kapazität, 10 MW Maximalleistung (2-Stunden-Speicher), Lade-/Entladewirkungsgrad `η = 0.94` je Richtung (Round-Trip ca. 0.88), SoC-Korridor `2–18 MWh` (Start `10 MWh`), Degradationskosten `12 EUR/MWh`, Zeitschritt `1h`, Horizont `24h`.
+- **Asset-Konfiguration:** 20 MWh Kapazität, 10 MW Maximalleistung (2-Stunden-Speicher), Lade-/Entladewirkungsgrad η = 0,94 je Richtung (Round-Trip ca. 0,88), SoC-Korridor 2–18 MWh (Start: 10 MWh), Degradationskosten 12 EUR/MWh, Zeitschritt 1h, Horizont 24h.
 - **Strategie:** Rolling-Horizon-Quantilheuristik mit Toleranz an den SoC-Grenzen (`eps`) und degradationsbewusstem Spread-Filter gegen Boundary-Locks und unrentable Zyklen.
-- **Benchmarking:** Die Heuristik arbeitet ohne Kenntnis künftiger Preise. Sie wird mit einem globalen Offline-LP-Optimum mit perfekter Voraussicht (HiGHS via `scipy.optimize.linprog`) als theoretischer Obergrenze verglichen sowie mit der No-Trade-Baseline.
+- **Benchmarking:** Die Heuristik arbeitet ohne Kenntnis künftiger Preise. Sie wird mit einem globalen Offline-LP-Optimum mit perfekter Voraussicht (HiGHS via `scipy.optimize.linprog`) als Obergrenze verglichen sowie mit der No-Trade-Baseline.
 
 ## Ergebnisse (Beispiel-Backtest, 720h)
 
-![BESS Dispatch Overview](outputs/dispatch_overview.png)
-
 | Kennzahl | Heuristik | LP-Benchmark |
-|---|---|---|
-| Netto-PnL (EUR) | _23.369,10_	 | _48.786,55_ |
-| Äquivalente Zyklen | _52,22_ | _77,17_ |
-| Realisierter Spread (EUR/MWh) | _76,48_ | _93,85_ |
-| Max. Drawdown (EUR) | _-1.270,91_ | _-1.335,97_ |
-| Capture Ratio vs. Benchmark | _0,479_ | – |
+|---|---:|---:|
+| Netto-PnL (EUR) | 23.369,10 | 48.786,55 |
+| Äquivalente Zyklen | 52,22 | 77,17 |
+| Realisierter Spread (EUR/MWh) | 76,48 | 93,85 |
+| Max. Drawdown (EUR) | -1.270,91 | -1.335,97 |
+| Capture Ratio vs. Benchmark | 0,479 | – |
 
 Alle Kennzahlen werden nach jedem Lauf in `outputs/backtest_summary.json` gespeichert.
+
+![BESS Dispatch und Backtest Übersicht](outputs/dispatch_overview.png)
 
 ## Struktur
 
@@ -38,8 +38,5 @@ Alle Kennzahlen werden nach jedem Lauf in `outputs/backtest_summary.json` gespei
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
 python src/backtest.py
 pytest -q
-```
-
